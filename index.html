@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="glass-panel text-center">
+            <h1><i class="fas fa-wallet gradient-text"></i> Expense Tracker</h1>
+            <p class="subtitle">Track your spending, master your finances</p>
+        </header>
+
+        <div class="main-grid">
+
+            <!-- Left Column: Input Form & Stats -->
+            <div class="left-col">
+                <section class="glass-panel highlight-panel">
+                    <div class="stat-box">
+                        <h3>Today's Spending</h3>
+                        <h2 id="todayTotal">₹0.00</h2>
+                        <div class="limit-wrapper">
+                            <div class="limit-input-group">
+                                <label for="dailyLimit">Set Daily Limit (₹)</label>
+                                <input type="number" id="dailyLimit" placeholder="e.g. 1000" min="0">
+                            </div>
+                            <div class="remaining-box" id="remainingBox" style="display: none;">
+                                <span>Remaining Budget:</span>
+                                <h4 id="remainingAmount">₹0.00</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-panel form-section">
+                    <h2><i class="fas fa-plus-circle"></i> Add Expense</h2>
+                    <form id="expenseForm">
+                        <div class="form-group">
+                            <label for="expName">Expense Name</label>
+                            <input type="text" id="expName" placeholder="e.g. Lunch, Bus Ticket" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="expAmount">Amount (₹)</label>
+                                <input type="number" id="expAmount" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group half">
+                                <label for="expDate">Date</label>
+                                <input type="date" id="expDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expCategory">Category</label>
+                            <select id="expCategory" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Food">🍔 Food & Dining</option>
+                                <option value="Transport">🚗 Transportation</option>
+                                <option value="Utilities">💡 Utilities</option>
+                                <option value="Entertainment">🎬 Entertainment</option>
+                                <option value="Health">⚕️ Health & Fitness</option>
+                                <option value="Shopping">🛍️ Shopping</option>
+                                <option value="Other">📦 Other</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Add Transaction</button>
+                    </form>
+                </section>
+
+            </div>
+
+            <!-- Right Column: Visualization & History -->
+            <div class="right-col">
+
+                <section class="glass-panel graph-section">
+                    <h2><i class="fas fa-chart-line"></i> Weekly Overview</h2>
+                    <div class="canvas-container">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </section>
+
+                <div class="bottom-grid">
+                    <section class="glass-panel report-section">
+                        <h2><i class="fas fa-chart-pie"></i> Monthly Summary</h2>
+                        <div id="monthlyReport" class="report-container">
+                            <p class="empty-state">No data for this month yet.</p>
+                            <!-- Dynamically populated categories -->
+                        </div>
+                        <div class="total-monthly">
+                            <h4>Total: <span id="monthlyTotal">₹0.00</span></h4>
+                        </div>
+                    </section>
+
+                    <section class="glass-panel list-section">
+                        <h2><i class="fas fa-history"></i> Recent Transactions</h2>
+                        <ul id="expenseList" class="transaction-list">
+                            <!-- Items added dynamically -->
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
